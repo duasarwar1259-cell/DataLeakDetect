@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-carbon-950: #0a0a0b;
+  --color-carbon-900: #111113;
+  --color-carbon-800: #1a1a1e;
+  --color-carbon-700: #25252b;
+  --color-carbon-600: #32323a;
+  --color-carbon-500: #44444f;
+  --color-amber-primary: #FFB000;
+  --color-amber-bright: #FFC940;
+  --color-amber-dim: #CC8C00;
+  --color-amber-glow: #FFB00033;
+  --color-red-alert: #FF4444;
+  --color-red-dim: #CC2222;
+  --color-green-safe: #00CC88;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #0a0a0b;
+  color: #e5e5e5;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a1e;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFB000;
+  border-radius: 3px;
+}
+
+.terminal-glow {
+  box-shadow: 0 0 20px rgba(255, 176, 0, 0.15), inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.amber-border {
+  border: 1px solid #FFB000;
+}
+
+.amber-glow-text {
+  text-shadow: 0 0 10px rgba(255, 176, 0, 0.5);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes pulse-amber {
+  0%, 100% { box-shadow: 0 0 5px rgba(255,176,0,0.3); }
+  50% { box-shadow: 0 0 20px rgba(255,176,0,0.8), 0 0 40px rgba(255,176,0,0.3); }
+}
+
+.cursor-blink::after {
+  content: '█';
+  animation: blink 1s infinite;
+  color: #FFB000;
+}
+
+.pulse-amber {
+  animation: pulse-amber 2s infinite;
+}
